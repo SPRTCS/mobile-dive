@@ -10,7 +10,8 @@ trap 'rm -rf "$stage"' EXIT
 umask 022
 app="$stage/Mobile Dive.app"
 set --
-if [ "${LIVE_SIGN:--}" = "-" ]; then set -- -D LIVE_ADHOC; fi
+# LIVE_NO_UPDATES keeps a locally patched, team-signed build from replacing itself.
+if [ "${LIVE_SIGN:--}" = "-" ] || [ -n "${LIVE_NO_UPDATES:-}" ]; then set -- -D LIVE_ADHOC; fi
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources" "$stage/AppIcon.iconset"
 mkdir -p "$app/Contents/Resources/en.lproj"
 cp Phone/Live/Design/Orb.png "$app/Contents/Resources/"
